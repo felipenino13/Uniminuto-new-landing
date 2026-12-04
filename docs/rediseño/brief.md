@@ -52,9 +52,9 @@ La [guía de dirección visual](guia-de-direccion-visual.md) detalla cómo adapt
 
 ## Recorrido y dirección visual
 
-El [wireframe del hero](wireframe-hero.html) documenta la composición actual de V02 en móvil y escritorio, incluida la ficha académica posterior.
+El [wireframe inicial](wireframe-hero.html) conserva la composición anterior a las iteraciones de Derecho. El prototipo V02 actualizado es la referencia de diseño.
 
-1. **Partir del hero de V02.** Mantener el formulario en el hero en móvil y escritorio, donde el equipo reporta buenos resultados. En móvil, presentar el nombre y los cuatro datos prioritarios en un bloque compacto antes del formulario. V02 ubica duración y créditos en la ficha posterior. Llevarlos también al hero es el ajuste propuesto en este brief.
+1. **Partir del hero de V02.** Mantener el formulario dentro del hero en móvil y escritorio. El bloque de oferta presenta nombre, modalidad y precio. Duración, créditos y registro quedan en la ficha académica al pie del mismo banner.
 2. **Probar el recorrido con aspirantes.** Pedirles que expliquen qué ofrece la maestría, encuentren los requisitos y digan qué esperan que ocurra al pulsar el botón principal. Usar sus respuestas para ajustar la jerarquía antes de diseñar en alta fidelidad.
 3. **Aplicar el visual compartido de «Estudia Ahora».** Tomar V02 como referencia al incorporar la persona y los elementos gráficos de cada programa. Revisar legibilidad en móvil, contraste y visibilidad de la acción principal.
 

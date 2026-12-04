@@ -45,19 +45,14 @@
   background: #fff;
 }
 
+#beneficios-del-programa {
+  background: #f1f6ff;
+}
+
 .landing-v02 .ventaja-campana {
   border: 1px solid var(--borde-campana);
   border-radius: 1rem;
-  background: linear-gradient(145deg, #fff, #f1f6ff);
-}
-
-.landing-v02 .icono-campana {
-  color: var(--azul-campana);
-  background: #e0edff;
-}
-
-.landing-v02 .ventaja-campana p {
-  color: var(--texto-campana);
+  background: #fff;
 }
 
 .landing-v02 :is(.seccion-lo-que-seras, .dinero, .seccion-formacion) {

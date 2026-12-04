@@ -16,6 +16,8 @@ Diseño entrega el key visual de campaña. V02 muestra cómo llevarlo a una land
 
 ## Preparar y revisar las piezas
 
+En «¿Por qué UNIMINUTO?», la estudiante y su equipo de estudio se recortan sobre transparencia. La silueta se integra directamente al blanco de la sección, junto a los beneficios.
+
 El [fondo compartido de Formación adicional](../../prototipo-gerencia-proyectos/public/landing/fondo-formacion-fragmentos.webp) usa paneles azules y fragmentos de vidrio hacia los bordes. El centro oscuro queda despejado para el texto y la pieza del beneficio. La fragmentación y los destellos dan continuidad al key visual sin incorporar dígitos al fondo.
 
 En Derecho, [matrícula y financiación](../../prototipo-gerencia-proyectos/public/landing/derecho/fondo-financiacion-explosion.webp) usa un fondo propio con explosiones laterales, haces azules diagonales y chispas cálidas. El centro de bajo contraste queda detrás del encabezado y las tarjetas. El recorte favorece los puntos de estallido y parte del suelo reflectante.
@@ -29,7 +31,7 @@ Revisar la nitidez del rostro al tamaño de publicación y en pantallas de alta 
 
 En el piloto de Derecho, el key visual ocupa todo el fondo del encabezado y el hero. El modelo queda entre la oferta y el formulario, con el rostro por debajo del menú y espacio para ver los destellos y reflejos de la escena. El sello va sobre la oferta. Usar degradados localizados para sostener el contraste del menú y del texto.
 
-La ficha académica de Derecho prolonga ese fondo hasta los reflejos del suelo. Los créditos, la duración y el registro se leen sobre placas oscuras translúcidas con líneas finas. La ficha concentra esos datos dentro del hero para evitar repetirlos bajo el texto de la oferta. En pantallas estrechas las placas se apilan sobre el degradado.
+La ficha académica prolonga ese fondo hasta los reflejos del suelo en Derecho y Gerencia de Proyectos. Créditos, duración y registro se leen sobre placas oscuras translúcidas con líneas finas. En pantallas estrechas las placas se apilan sobre el degradado. Cada programa usa el encuadre de su propia pieza original de campaña.
 
 ## Desglose del key visual de Derecho
 

@@ -1,19 +1,14 @@
 import Image from "next/image";
 import { TestimoniosV02 } from "./components/testimonios-v02";
 import { FormacionAdicional } from "./components/formacion-adicional";
+import { HeroCampanaV02 } from "./components/hero-campana-v02";
 import { Formulario } from "./components/formulario";
 import { ProgramaV02 } from "./components/programa-v02";
 import { AccionesFlotantesV02 } from "./components/acciones-flotantes-v02";
 import {
-  anchoContenidoV02,
   BeneficiosV02,
-  CabeceraProgramaV02,
-  FichaProgramaV02,
   MatriculaSubsidiadaV02,
-  NavegacionV02,
 } from "./components/contenido-v02";
-
-const imagenCampana = "/landing/imagen-programa-campana.png";
 
 const testimoniosV02 = [
   {
@@ -36,21 +31,13 @@ const testimoniosV02 = [
   },
 ];
 
-function FranjaInscripcion({ conEnlace = false }: { conEnlace?: boolean }) {
-  const llamado = "inscríbete hoy y da un paso hacia el futuro!";
-
+function FranjaInscripcion() {
   return (
     <div className="bg-[#ffdd33]">
-      <div className={conEnlace ? `top-bar max-[800px]:py-2 ${anchoContenidoV02}` : "contenedor-nav top-bar"}>
-        <p className={conEnlace ? "top-bar-text w-auto text-center font-mono uppercase max-[800px]:text-xs" : "top-bar-text"}>
+      <div className="contenedor-nav top-bar">
+        <p className="top-bar-text">
           ¡No dejes pasar esta oportunidad,{" "}
-          {conEnlace ? (
-            <a href="#formPrograma" className="font-bold underline decoration-2 underline-offset-4">
-              {llamado}
-            </a>
-          ) : (
-            <span className="font-bold">{llamado}</span>
-          )}
+          <span className="font-bold">inscríbete hoy y da un paso hacia el futuro!</span>
         </p>
       </div>
     </div>
@@ -95,162 +82,121 @@ export function Landing({ version }: { version: "base" | "v02" }) {
     <>
       {!v02 && <FranjaInscripcion />}
 
-      <nav id={v02 ? "inicio" : undefined} tabIndex={v02 ? -1 : undefined} className={v02 ? "navbar border-b border-[#69aaff]/30 bg-[#050e26]" : "navbar border-b-[3px] border-[#ffdd33] bg-[#182643]"}>
-        <div className={v02 ? `contenedor-nav ${anchoContenidoV02}` : "contenedor-nav"}>
-          <img
-            className={v02 ? "logoUNI min-[1200px]:w-[245px] min-[1400px]:w-[339px]" : "logoUNI"}
-            src="/landing/logo-uniminuto.png"
-            alt="Logo UNIMINUTO"
-          />
-          {v02 ? (
-            <NavegacionV02 />
-          ) : (
-            <>
-              <button
-                type="button"
-                disabled
-                className="navbar-toggler"
-                aria-label="Menú"
-              >
-                <span className="navbar-toggler-icon"></span>
-              </button>
-              <div className="ml-auto hidden p-3 min-[992px]:block">
-                <ul className="flex list-none items-center">
-                  <li className="nav-item">
-                    <span className="nav-link linkUNI">
-                      ¿Por qué UNIMINUTO?
-                    </span>
-                  </li>
-                  <li className="nav-item">
-                    <span className="nav-link linkUNI">Lo que serás</span>
-                  </li>
-                  <li className="nav-item">
-                    <span className="nav-link linkUNI">
-                      Proceso de inscripción
-                    </span>
-                  </li>
-                </ul>
-              </div>
-              <div className="cta-menu-container">
-                <div>
-                  <span className="cta-menu boton-ancla">
-                    Inscríbete sin costo
-                  </span>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-      </nav>
-
-      <main>
-        <section id={v02 ? "banner-v02" : undefined} className={v02 ? "seccion-banner cabecera-campana" : "seccion-banner"}>
-          <section
-            className={
-              v02
-                ? `contenido-banner relative pb-8 max-[800px]:pt-6 min-[801px]:gap-5 min-[1200px]:grid min-[1200px]:grid-cols-[minmax(0,1.32fr)_minmax(0,0.7fr)_minmax(0,1fr)] min-[1200px]:pt-12 min-[1200px]:pb-14 ${anchoContenidoV02}`
-                : "contenido-banner"
-            }
-          >
-            {v02 ? (
-              <CabeceraProgramaV02 />
-            ) : (
-              <div className="columna-izquierda-banner">
-                <div className="etiqueta-virtual">100% virtual</div>
-                <span className="titulo-programa font-semibold">Maestría</span>
-                <h1 className="titulo-banner">
-                  {" "}
-                  <span className="texto-destacado">
-                    Estudia tu Maestría en Gerencia de Proyectos
-                  </span>
-                  <br />
-                  <span className="subtitulo">en UNIMINUTO Virtual</span>{" "}
-                </h1>
-
-                <div className="precio-men">
-                  Precio Ministerio Educación Nacional ${" "}
-                  <span className="line-through decoration-white decoration-2">
-                    7.583.800
-                  </span>
-                </div>
-                <div className="subsidio">
-                  Subsidio{" "}
-                  <span className="font-bold text-[#ffdd33]">23.50%</span>
-                </div>
-                <div className="precio-subsidiado mb-[25px]!">
-                  Precio Subsidiado{" "}
-                  <span className="text-[28px]/[0.5] font-bold text-[#33ff44]">
-                    5.801.700
-                  </span>
-                </div>
-                <div className="info-programa">4 Semestres | 42 Créditos</div>
-                <div className="area-conocimiento mb-[25px]!">
-                  Áreas de conocimiento:{" "}
-                  <span className="font-semibold">
-                    Economía, administración, finanzas y afines.
-                  </span>
-                </div>
-                <div className="codigo-snies">Cód. SNIES: 118026</div>
-                <div className="resolucion-registro">
-                  Resolución registro calificado : 11548 11/06/2025
-                </div>
-                <div className="vigencia-registro">
-                  Vigencia registro: 7 años
-                </div>
-              </div>
-            )}
-            {v02 && (
-              <div className="pointer-events-none relative hidden self-stretch min-[1200px]:block">
-                <div className="imagen-cabecera-campana absolute -inset-y-12 -right-16 -left-[clamp(2.5rem,5vw,5rem)] origin-right scale-120 overflow-hidden">
-                  <Image
-                    src={imagenCampana}
-                    alt=""
-                    fill
-                    sizes="(max-width: 1199px) 1px, (min-width: 1520px) 576px, 40vw"
-                    loading="eager"
-                    className="object-cover object-center"
-                  />
-                </div>
-                <img
-                  src="/landing/sello-estudia-ahora.svg"
-                  alt=""
-                  width={686}
-                  height={414}
-                  className="absolute right-[-2.5rem] bottom-[8%] z-20 h-auto w-[clamp(8.5rem,12.75vw,11.75rem)]"
-                />
-              </div>
-            )}
-            <div
-              id="formPrograma"
-              className={
-                v02
-                  ? "columna-derecha-banner scroll-mt-5 rounded-lg shadow-[0_16px_48px_#020817b0] ring-1 ring-blue-200/25 min-[1200px]:w-full min-[1200px]:min-w-0 min-[1200px]:justify-self-end"
-                  : "columna-derecha-banner"
-              }
-              tabIndex={v02 ? -1 : undefined}
+      {!v02 && (
+        <nav className="navbar border-b-[3px] border-[#ffdd33] bg-[#182643]">
+          <div className="contenedor-nav">
+            <img className="logoUNI" src="/landing/logo-uniminuto.png" alt="Logo UNIMINUTO" />
+            <button
+              type="button"
+              disabled
+              className="navbar-toggler"
+              aria-label="Menú"
             >
-              <div className="contenedor-formulario-embebido">
-                <div className="wrapper-formulario-externo">
-                  <Formulario />
-                </div>
+              <span className="navbar-toggler-icon"></span>
+            </button>
+            <div className="ml-auto hidden p-3 min-[992px]:block">
+              <ul className="flex list-none items-center">
+                <li className="nav-item">
+                  <span className="nav-link linkUNI">
+                    ¿Por qué UNIMINUTO?
+                  </span>
+                </li>
+                <li className="nav-item">
+                  <span className="nav-link linkUNI">Lo que serás</span>
+                </li>
+                <li className="nav-item">
+                  <span className="nav-link linkUNI">
+                    Proceso de inscripción
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <div className="cta-menu-container">
+              <div>
+                <span className="cta-menu boton-ancla">
+                  Inscríbete sin costo
+                </span>
               </div>
             </div>
-          </section>
-        </section>
+          </div>
+        </nav>
+      )}
 
+      <main>
         {v02 ? (
-          <>
-            <FichaProgramaV02 />
-            <FranjaInscripcion conEnlace />
-          </>
-        ) : <div>
-          <img
-            alt=""
-            src="/landing/Vector-1.png"
-            width="100%"
-            className="bg-[#182643] pt-4"
+          <HeroCampanaV02
+            imagen={{
+              src: "/landing/hero-gerencia-key-visual.webp",
+              encuadre: "top-[27%] aspect-[1592/1832] w-[clamp(900px,65vw,1320px)] translate-x-[-34%] translate-y-[-37%] [mask-image:linear-gradient(to_right,transparent,#000_22%,#000_83%,transparent),linear-gradient(to_bottom,#000_88%,transparent)] [mask-composite:intersect]",
+            }}
+            pregunta="¿Tienes dudas sobre la maestría?"
           />
-        </div>}
+        ) : (
+          <>
+            <section className="seccion-banner">
+              <section className="contenido-banner">
+                <div className="columna-izquierda-banner">
+                  <div className="etiqueta-virtual">100% virtual</div>
+                  <span className="titulo-programa font-semibold">Maestría</span>
+                  <h1 className="titulo-banner">
+                    {" "}
+                    <span className="texto-destacado">
+                      Estudia tu Maestría en Gerencia de Proyectos
+                    </span>
+                    <br />
+                    <span className="subtitulo">en UNIMINUTO Virtual</span>{" "}
+                  </h1>
+
+                  <div className="precio-men">
+                    Precio Ministerio Educación Nacional ${" "}
+                    <span className="line-through decoration-white decoration-2">
+                      7.583.800
+                    </span>
+                  </div>
+                  <div className="subsidio">
+                    Subsidio{" "}
+                    <span className="font-bold text-[#ffdd33]">23.50%</span>
+                  </div>
+                  <div className="precio-subsidiado mb-[25px]!">
+                    Precio Subsidiado{" "}
+                    <span className="text-[28px]/[0.5] font-bold text-[#33ff44]">
+                      5.801.700
+                    </span>
+                  </div>
+                  <div className="info-programa">4 Semestres | 42 Créditos</div>
+                  <div className="area-conocimiento mb-[25px]!">
+                    Áreas de conocimiento:{" "}
+                    <span className="font-semibold">
+                      Economía, administración, finanzas y afines.
+                    </span>
+                  </div>
+                  <div className="codigo-snies">Cód. SNIES: 118026</div>
+                  <div className="resolucion-registro">
+                    Resolución registro calificado : 11548 11/06/2025
+                  </div>
+                  <div className="vigencia-registro">
+                    Vigencia registro: 7 años
+                  </div>
+                </div>
+                <div id="formPrograma" className="columna-derecha-banner">
+                  <div className="contenedor-formulario-embebido">
+                    <div className="wrapper-formulario-externo">
+                      <Formulario />
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </section>
+            <div>
+              <img
+                alt=""
+                src="/landing/Vector-1.png"
+                width="100%"
+                className="bg-[#182643] pt-4"
+              />
+            </div>
+          </>
+        )}
 
         {!v02 && (
           <section className="seccion-formulario">
@@ -367,7 +313,7 @@ export function Landing({ version }: { version: "base" | "v02" }) {
                 alt=""
                 fill
                 sizes="100vw"
-                className="object-cover object-center max-sm:object-[20%_center]"
+                className="object-cover object-[65%_65%] opacity-75 md:object-[center_65%]"
               />
             </div>
           )}
@@ -385,7 +331,7 @@ export function Landing({ version }: { version: "base" | "v02" }) {
                 {v02 ? "Qué podrás hacer al graduarte" : "Lo que serás"}
               </h2>
               <p className="texto-imagen">
-                Domina las etapas para crear y ejecutar un proyecto ganador
+                {v02 ? "Organiza recursos, equipos y tiempos para llevar un proyecto de la planificación a la ejecución." : "Domina las etapas para crear y ejecutar un proyecto ganador"}
               </p>
             </div>
           </div>
@@ -402,7 +348,7 @@ export function Landing({ version }: { version: "base" | "v02" }) {
                   organizaciones que buscan transformar ideas en resultados.
                 </p>
               </div>
-              <div className="imagen-card">
+              <div className={v02 ? "imagen-card overflow-hidden" : "imagen-card"}>
                 {" "}
                 {v02 ? (
                   <Image
@@ -501,16 +447,16 @@ export function Landing({ version }: { version: "base" | "v02" }) {
           {v02 && (
             <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
               <Image
-                src="/landing/fondo-financiacion-v02.png"
+                src="/landing/derecho/fondo-financiacion-explosion.webp"
                 alt=""
                 fill
                 sizes="100vw"
-                className="object-cover object-bottom max-sm:object-[76%_bottom]"
+                className="object-cover object-[58%_68%] md:object-[center_68%]"
               />
-              <div className="absolute inset-0 bg-[#050c22]/35" />
+              <div className="absolute inset-0 bg-[#050c22]/25 max-sm:bg-[#050c22]/55" />
             </div>
           )}
-          <h2>Estudiar sin que el dinero sea un problema</h2>
+          <h2>{v02 ? "Matrícula y opciones de financiación" : "Estudiar sin que el dinero sea un problema"}</h2>
           <p>
             {v02
               ? "Conoce el subsidio de matrícula y las opciones de financiación para iniciar tu maestría."
@@ -671,7 +617,10 @@ export function Landing({ version }: { version: "base" | "v02" }) {
               Nuestros estudiantes opinan
             </h2>
             {v02 ? (
-              <TestimoniosV02 testimonios={testimoniosV02} />
+              <>
+                <p className="mt-2 text-center text-sm font-semibold text-[#334866]">Vista previa. La sección incluye testimonios ficticios y retratos de muestra.</p>
+                <TestimoniosV02 testimonios={testimoniosV02} />
+              </>
             ) : (
               <>
                 <div className="testimoniales__slider">

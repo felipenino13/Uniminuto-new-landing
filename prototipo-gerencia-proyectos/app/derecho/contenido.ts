@@ -65,15 +65,15 @@ export const planDerecho: ContenidoProgramaV02 = {
 };
 
 export const aprendizajesDerecho = [
-  { icono: "heartbeat", titulo: "Argumenta con fundamento", texto: "Relaciona los hechos de un caso con las normas aplicables y explica las razones de tu postura." },
-  { icono: "chart-line", titulo: "Analiza casos jurídicos", texto: "Aplica herramientas de distintas ramas del Derecho para formular alternativas ante un problema." },
-  { icono: "network-wired", titulo: "Busca acuerdos", texto: "Explora técnicas de negociación y resolución de conflictos para facilitar el diálogo." },
-  { icono: "store", titulo: "Aplica lo aprendido", texto: "Integra análisis jurídico, investigación y ética en actividades como el consultorio jurídico." },
+  { icono: "heartbeat", titulo: "Argumenta con fundamento", texto: "al relacionar los hechos de un caso con las normas aplicables." },
+  { icono: "chart-line", titulo: "Analiza casos jurídicos", texto: "y formula alternativas con herramientas de distintas ramas del Derecho." },
+  { icono: "network-wired", titulo: "Busca acuerdos", texto: "con técnicas de negociación y resolución de conflictos." },
+  { icono: "store", titulo: "Aplica lo aprendido", texto: "en actividades como el consultorio jurídico, con criterio ético e investigativo." },
 ];
 
 export const beneficiosDerecho = [
-  { icono: "trophy", titulo: "Aprende con docentes del área", texto: "Conoce perspectivas académicas y profesionales para analizar problemas jurídicos." },
-  { icono: "clock", titulo: "Estudia en modalidad virtual", texto: "Organiza el tiempo de estudio según el calendario y las actividades del programa." },
-  { icono: "laptop", titulo: "Encuentra apoyo durante tus estudios", texto: "Consulta los servicios académicos y de bienestar disponibles para estudiantes." },
-  { icono: "divide", titulo: "Consulta opciones de pago", texto: "Revisa con un asesor el subsidio aplicable y las alternativas de financiación." },
+  { icono: "trophy", titulo: "Formación en Derecho", destacado: "Docentes del área", texto: "Conoce perspectivas académicas y profesionales para analizar problemas jurídicos." },
+  { icono: "clock", titulo: "Modalidad de estudio", destacado: "100 % virtual", texto: "Organiza el tiempo de estudio según el calendario y las actividades del programa." },
+  { icono: "trophy", titulo: "Acreditación · Sede Bogotá", destacado: "Alta Calidad", texto: "UNIMINUTO Virtual hace parte de esta sede." },
+  { icono: "divide", titulo: "Opciones de pago", destacado: "Financiación", texto: "Revisa con un asesor el subsidio aplicable y las alternativas de financiación." },
 ];

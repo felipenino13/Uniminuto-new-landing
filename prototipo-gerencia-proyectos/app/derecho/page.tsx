@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { FormacionAdicional } from "../components/formacion-adicional";
 import { AccionesFlotantesV02 } from "../components/acciones-flotantes-v02";
-import { anchoContenidoV02, BeneficiosV02, CabeceraProgramaV02, FichaProgramaV02, MatriculaSubsidiadaV02, NavegacionV02 } from "../components/contenido-v02";
-import { Formulario } from "../components/formulario";
+import { BeneficiosV02, MatriculaSubsidiadaV02 } from "../components/contenido-v02";
+import { HeroCampanaV02 } from "../components/hero-campana-v02";
 import { ProgramaV02 } from "../components/programa-v02";
 import { TestimoniosV02 } from "../components/testimonios-v02";
 import { aprendizajesDerecho, beneficiosDerecho, imagenPerfil, ofertaDerecho, planDerecho, testimoniosDerecho } from "./contenido";
@@ -16,40 +16,13 @@ export const metadata: Metadata = {
 
 export default function Derecho() {
   return (
-    <div className="landing-v02 landing-derecho">
+    <div className="landing-v02">
       <main>
-        <section id="banner-v02" className="seccion-banner cabecera-campana relative isolate">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden overflow-hidden min-[1200px]:block"
-          >
-            <div className="absolute top-[27%] left-[52.5%] aspect-[2664/1990] w-[max(116%,1600px)] translate-x-[-45.5%] translate-y-[-43.5%]">
-              <Image src="/landing/derecho/hero-key-visual.webp" alt="" fill unoptimized />
-            </div>
-            <div className="absolute inset-0 [background:linear-gradient(90deg,#050c22e8,#050c22d6_34%,transparent_51%,transparent_66%,#050c225e),linear-gradient(180deg,#050c22b8,transparent_21%,transparent_82%,#050c2270)]" />
-          </div>
-          <nav id="inicio" tabIndex={-1} className="navbar relative z-30" aria-label="Navegación del programa">
-            <div className={`contenedor-nav ${anchoContenidoV02}`}>
-              <img className="logoUNI min-[1200px]:w-[245px] min-[1400px]:w-[339px]" src="/landing/logo-uniminuto.png" alt="UNIMINUTO" />
-              <NavegacionV02 />
-            </div>
-          </nav>
-          <div className={`contenido-banner relative pb-8 max-[800px]:pt-6 min-[801px]:gap-5 min-[1200px]:grid min-[1200px]:grid-cols-[minmax(0,1.32fr)_minmax(0,0.7fr)_minmax(0,1fr)] min-[1200px]:pt-12 min-[1200px]:pb-14 ${anchoContenidoV02}`}>
-            <CabeceraProgramaV02 oferta={ofertaDerecho} mostrarSello notaPrecio="Valor de referencia. Consulta vigencia y condiciones." />
-            <div id="formPrograma" tabIndex={-1} className="columna-derecha-banner scroll-mt-5 shadow-[0_16px_48px_#020817b0] ring-1 ring-blue-200/25 min-[1200px]:col-start-3 min-[1200px]:w-full min-[1200px]:min-w-0">
-              <div className="contenedor-formulario-embebido">
-                <div className="wrapper-formulario-externo">
-                  <p className="bg-[#e7effb] px-5 py-2 text-sm text-[#212844]">Vista previa del formulario de asesoría.</p>
-                  <Formulario />
-                </div>
-              </div>
-            </div>
-          </div>
-          <FichaProgramaV02 oferta={ofertaDerecho} integrada />
-        </section>
-        <div className="bg-[#ffdd33] px-5 py-3 text-center text-sm font-semibold text-[#09152e]">
-          ¿Tienes dudas sobre el pregrado? <a href="#formPrograma" className="font-bold underline underline-offset-4">Solicita asesoría</a>
-        </div>
+        <HeroCampanaV02
+          oferta={{ ...ofertaDerecho, subsidio: "43,8 %" }}
+          imagen={{ src: "/landing/derecho/hero-key-visual.webp", encuadre: "top-[27%] aspect-[2664/1990] w-[max(116%,1600px)] translate-x-[-45.5%] translate-y-[-43.5%]" }}
+          pregunta="¿Tienes dudas sobre el pregrado?"
+        />
 
         <section id="lo-que-seras" className="seccion-lo-que-seras scroll-mt-5">
           <div className="fondo-perfil-campana" aria-hidden="true">

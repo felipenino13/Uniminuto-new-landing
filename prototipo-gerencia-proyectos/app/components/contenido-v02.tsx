@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export const anchoContenidoV02 = "w-full max-w-[1520px] px-5 min-[1200px]:px-8";
 
 const enlaces = [
@@ -16,7 +18,7 @@ const programa = {
   precioOficial: "$7.583.800",
   subsidio: "23,5 %",
   nivel: "Maestría en",
-  mensaje: "Prepárate para gerenciar",
+  mensaje: "Aprende a planear proyectos, coordinar equipos y anticipar riesgos.",
   resolucion: "11548 del 11/06/2025",
   vigencia: "7 años",
 };
@@ -100,7 +102,7 @@ function FichaAcademica({ datos, integrada }: { datos: { etiqueta: string; cifra
   );
 }
 
-export function CabeceraProgramaV02({ oferta = programa, mostrarSello = false, notaPrecio }: { oferta?: OfertaV02; mostrarSello?: boolean; notaPrecio?: string }) {
+export function CabeceraProgramaV02({ oferta = programa, mostrarSello = false }: { oferta?: OfertaV02; mostrarSello?: boolean }) {
   return (
     <div className="columna-izquierda-banner ml-0 max-[800px]:pb-6 min-[1200px]:w-full min-[1200px]:min-w-0 min-[1200px]:pb-0">
       {mostrarSello && (
@@ -137,13 +139,14 @@ export function CabeceraProgramaV02({ oferta = programa, mostrarSello = false, n
           <span className="sr-only">Antes del subsidio: </span>
           <s>{oferta.precioOficial}</s>
         </p>
-        {notaPrecio && <p className="mt-1 text-xs text-blue-100">{notaPrecio}</p>}
       </div>
 
       <AccesosV02 />
     </div>
   );
 }
+
+type BeneficioV02 = { icono: string; titulo: string; texto: string; destacado?: string };
 
 const beneficios = {
   institucion: {
@@ -152,24 +155,28 @@ const beneficios = {
     items: [
       {
         icono: "trophy",
-        titulo: "Reconocimiento de Alta Calidad",
+        titulo: "Acreditación · Sede Bogotá",
+        destacado: "Alta Calidad",
         texto:
-          "UNIMINUTO Virtual hace parte de la sede Bogotá, acreditada en Alta Calidad.",
+          "UNIMINUTO Virtual hace parte de esta sede.",
       },
       {
         icono: "clock",
         titulo: "Experiencia en educación virtual",
-        texto: "Más de 20 años de experiencia y más de 100.000 graduados.",
+        destacado: "+20 años",
+        texto: "Más de 100.000 graduados.",
       },
       {
         icono: "laptop",
-        titulo: "Acompañamiento académico",
+        titulo: "Durante tu formación",
+        destacado: "Apoyo",
         texto:
           "Laboratorios, simuladores y consejeros académicos durante tu formación.",
       },
       {
         icono: "divide",
-        titulo: "Matrícula con subsidio",
+        titulo: "Matrícula",
+        destacado: "Con subsidio",
         texto:
           "Accede a un valor de matrícula reducido desde el primer semestre, sujeto a condiciones.",
       },
@@ -183,25 +190,25 @@ const beneficios = {
         icono: "heartbeat",
         titulo: "Dirige con estrategia",
         texto:
-          "Toma decisiones y alcanza objetivos con criterios de eficiencia.",
+          "para tomar decisiones y alcanzar objetivos con eficiencia.",
       },
       {
         icono: "chart-line",
         titulo: "Domina el ciclo de un proyecto",
         texto:
-          "Trabaja desde la formulación hasta la ejecución y la evaluación.",
+          "desde la formulación hasta la ejecución y la evaluación.",
       },
       {
         icono: "network-wired",
         titulo: "Decide con datos",
         texto:
-          "Aplica analítica para interpretar el mercado y afrontar desafíos.",
+          "para interpretar el mercado y responder a sus desafíos.",
       },
       {
         icono: "store",
         titulo: "Lidera equipos",
         texto:
-          "Gestiona proyectos en tecnología, salud, infraestructura y otros sectores.",
+          "en proyectos de tecnología, salud, infraestructura y otros sectores.",
       },
     ],
   },
@@ -256,8 +263,10 @@ function AccesosV02() {
   );
 }
 
-export function BeneficiosV02({ tipo, contenido }: { tipo: keyof typeof beneficios; contenido?: typeof beneficios.programa.items }) {
+export function BeneficiosV02({ tipo, contenido }: { tipo: keyof typeof beneficios; contenido?: BeneficioV02[] }) {
   const { id, titulo, items } = beneficios[tipo];
+  const lista: BeneficioV02[] = contenido ?? items;
+  const institucional = tipo === "institucion";
 
   return (
     <section
@@ -266,23 +275,50 @@ export function BeneficiosV02({ tipo, contenido }: { tipo: keyof typeof benefici
       className="beneficios-campana scroll-mt-5"
     >
       <div className="mx-auto max-w-[1100px]">
-        <h2 className="text-center">{titulo}</h2>
-        <ul className="mt-7 grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {(contenido ?? items).map(({ icono, titulo, texto }) => (
-            <li
-              key={titulo}
-              className="ventaja-campana grid grid-cols-[2.5rem_1fr] items-start gap-3 p-4 lg:grid-cols-1 lg:p-5"
-            >
-              <div className="icono-campana grid size-10 place-items-center rounded-lg">
-                <i className={`fas fa-${icono}`} aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold">{titulo}</h3>
-                <p className="mt-1 text-sm leading-relaxed">{texto}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        {institucional ? (
+          <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_1fr] lg:gap-12">
+            <div className="min-w-0">
+              <h2>{titulo}</h2>
+              <ul className="mt-7 grid list-none gap-x-9 gap-y-9 sm:grid-cols-2 lg:mt-9 lg:gap-x-10 lg:gap-y-10">
+                {lista.map(({ titulo, texto, destacado }) => (
+                  <li key={titulo} className="min-w-0 border-t border-[#cbdcf2] pt-3">
+                    <h3>
+                      <span className="block text-sm font-semibold text-[#334866]">{titulo}</span>
+                      {destacado && <span className="mt-1 block text-[clamp(1.375rem,2.2vw,1.75rem)] leading-[1.1] font-extrabold tracking-tight text-black [overflow-wrap:anywhere]">{destacado}</span>}
+                    </h3>
+                    <p className="mt-2 max-w-[34ch] text-sm leading-relaxed text-[#334866]">{texto}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative aspect-[1050/759]">
+              <Image
+                src="/landing/estudio-virtual-silueta.webp"
+                alt="Una estudiante sigue una clase desde su portátil con un cuaderno abierto."
+                fill
+                sizes="(min-width: 1140px) 506px, (min-width: 1024px) 46vw, 95vw"
+                className="object-contain"
+              />
+            </div>
+          </div>
+        ) : (
+          <>
+            <h2 className="text-center">{titulo}</h2>
+            <ul className="mt-7 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {lista.map(({ icono, titulo, texto }) => (
+                <li
+                  key={titulo}
+                  className="ventaja-campana flex flex-col items-start gap-4 p-5 lg:p-6"
+                >
+                  <i className={`fas fa-${icono} text-2xl text-[#114fa9]`} aria-hidden="true" />
+                  <p className="text-lg leading-snug font-semibold">
+                    <strong className="font-extrabold text-[#114fa9]">{titulo}</strong> {texto}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </section>
   );

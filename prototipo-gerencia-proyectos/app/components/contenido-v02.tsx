@@ -103,7 +103,7 @@ function FichaAcademica({ datos, integrada }: { datos: { etiqueta: string; cifra
 
 export function CabeceraProgramaV02({ oferta = programa, mostrarSello = false }: { oferta?: OfertaV02; mostrarSello?: boolean }) {
   return (
-    <div className="columna-izquierda-banner ml-0 max-[800px]:pb-6 min-[1200px]:w-full min-[1200px]:min-w-0 min-[1200px]:pb-0">
+    <div className="columna-izquierda-banner ml-0 max-[800px]:pb-6 min-[1200px]:w-full min-[1200px]:max-w-[26rem] min-[1200px]:min-w-0 min-[1200px]:pb-0">
       {mostrarSello && (
         <img src="/landing/sello-estudia-ahora.svg" alt="Estudia Ahora" width={686} height={414} className="mb-2 hidden h-auto w-40 min-[1200px]:block" />
       )}
@@ -288,7 +288,7 @@ export function BeneficiosV02({ tipo, contenido, titulo }: { tipo: keyof typeof 
             </div>
             <div className="imagen-institucional-campana relative aspect-[1488/1057]">
               <Image
-                src="/landing/estudio-virtual-silueta-04.png"
+                src="/landing/estudio-virtual-silueta-05.png"
                 alt="Una estudiante sigue una clase desde su portátil con un cuaderno abierto."
                 fill
                 sizes="(min-width: 1644px) 746px, (min-width: 1164px) calc(50vw - 76px), (min-width: 1140px) 506px, (min-width: 1024px) 46vw, 95vw"

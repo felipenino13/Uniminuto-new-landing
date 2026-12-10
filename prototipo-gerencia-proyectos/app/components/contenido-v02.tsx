@@ -18,7 +18,6 @@ const programa = {
   precioOficial: "$7.583.800",
   subsidio: "23,5 %",
   nivel: "Maestría en",
-  mensaje: "Aprende a planear proyectos, coordinar equipos y anticipar riesgos.",
   resolucion: "11548 del 11/06/2025",
   vigencia: "7 años",
 };
@@ -120,9 +119,6 @@ export function CabeceraProgramaV02({ oferta = programa, mostrarSello = false }:
         <i className="fas fa-laptop text-blue-200" aria-hidden="true" />
         100 % virtual
       </p>
-      <p className="mt-3 text-base leading-snug text-blue-50/90 sm:text-lg">
-        {oferta.mensaje}
-      </p>
       <div className="mt-5 mb-4">
         <p className="text-sm font-semibold">Matrícula con subsidio</p>
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -155,30 +151,26 @@ const beneficios = {
     items: [
       {
         icono: "trophy",
-        titulo: "Acreditación · Sede Bogotá",
-        destacado: "Alta Calidad",
+        titulo: "Estudias con calidad",
         texto:
-          "UNIMINUTO Virtual hace parte de esta sede.",
-      },
-      {
-        icono: "clock",
-        titulo: "Experiencia en educación virtual",
-        destacado: "+20 años",
-        texto: "Más de 100.000 graduados.",
+          "Te formas en UNIMINUTO Virtual, parte de la sede Bogotá acreditada en Alta Calidad.",
       },
       {
         icono: "laptop",
-        titulo: "Durante tu formación",
-        destacado: "Apoyo",
-        texto:
-          "Laboratorios, simuladores y consejeros académicos durante tu formación.",
+        titulo: "Tienes apoyo para avanzar",
+        texto: "Cuentas con consejeros académicos, laboratorios y simuladores durante tu formación.",
       },
       {
-        icono: "divide",
-        titulo: "Matrícula",
-        destacado: "Con subsidio",
+        icono: "network-wired",
+        titulo: "Aprendes con retos reales",
         texto:
-          "Accede a un valor de matrícula reducido desde el primer semestre, sujeto a condiciones.",
+          "Aplica lo aprendido a proyectos reales desde el primer día.",
+      },
+      {
+        icono: "trophy",
+        titulo: "Te sumas a una comunidad con historias",
+        texto:
+          "Más de 100.000 graduados forman parte de la historia de UNIMINUTO; tu camino empieza aquí.",
       },
     ],
   },
@@ -187,28 +179,28 @@ const beneficios = {
     titulo: "Lo que aprenderás",
     items: [
       {
-        icono: "heartbeat",
-        titulo: "Dirige con estrategia",
+        icono: "bullseye",
+        titulo: "Formula proyectos viables",
         texto:
-          "para tomar decisiones y alcanzar objetivos con eficiencia.",
+          "Convierte necesidades y oportunidades en iniciativas con propósito y objetivos claros.",
       },
       {
         icono: "chart-line",
-        titulo: "Domina el ciclo de un proyecto",
+        titulo: "Sustenta el valor de tus iniciativas",
         texto:
-          "desde la formulación hasta la ejecución y la evaluación.",
+          "Usa herramientas como Business Model Canvas y Business Case para estructurar propuestas y respaldar decisiones.",
       },
       {
         icono: "network-wired",
-        titulo: "Decide con datos",
+        titulo: "Dirige proyectos de principio a fin",
         texto:
-          "para interpretar el mercado y responder a sus desafíos.",
+          "Aplica metodologías reconocidas internacionalmente para planear, ejecutar y evaluar iniciativas con resultados medibles.",
       },
       {
-        icono: "store",
-        titulo: "Lidera equipos",
+        icono: "book",
+        titulo: "Prepárate para presentar el examen del PMI",
         texto:
-          "en proyectos de tecnología, salud, infraestructura y otros sectores.",
+          "Desarrolla habilidades y herramientas de gestión de proyectos; la maestría no otorga la certificación del Project Management Institute (PMI).",
       },
     ],
   },
@@ -263,8 +255,9 @@ function AccesosV02() {
   );
 }
 
-export function BeneficiosV02({ tipo, contenido }: { tipo: keyof typeof beneficios; contenido?: BeneficioV02[] }) {
-  const { id, titulo, items } = beneficios[tipo];
+export function BeneficiosV02({ tipo, contenido, titulo }: { tipo: keyof typeof beneficios; contenido?: BeneficioV02[]; titulo?: string }) {
+  const { id, titulo: tituloPredeterminado, items } = beneficios[tipo];
+  const encabezado = titulo ?? tituloPredeterminado;
   const lista: BeneficioV02[] = contenido ?? items;
   const institucional = tipo === "institucion";
 
@@ -278,32 +271,34 @@ export function BeneficiosV02({ tipo, contenido }: { tipo: keyof typeof benefici
         {institucional ? (
           <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_1fr] lg:gap-12">
             <div className="min-w-0">
-              <h2>{titulo}</h2>
+              <h2>{encabezado}</h2>
               <ul className="mt-7 grid list-none gap-x-9 gap-y-9 sm:grid-cols-2 lg:mt-9 lg:gap-x-10 lg:gap-y-10">
                 {lista.map(({ titulo, texto, destacado }) => (
                   <li key={titulo} className="min-w-0 border-t border-[#cbdcf2] pt-3">
                     <h3>
-                      <span className="block text-sm font-semibold text-[#334866]">{titulo}</span>
-                      {destacado && <span className="mt-1 block text-[clamp(1.375rem,2.2vw,1.75rem)] leading-[1.1] font-extrabold tracking-tight text-black [overflow-wrap:anywhere]">{destacado}</span>}
+                      {destacado && <span className="mb-1 block text-sm font-semibold text-[#334866]">{titulo}</span>}
+                      <span className="block text-[clamp(1.375rem,2.2vw,1.75rem)] leading-[1.1] font-extrabold tracking-tight text-black [overflow-wrap:anywhere]">
+                        {destacado ?? titulo}
+                      </span>
                     </h3>
                     <p className="mt-2 max-w-[34ch] text-sm leading-relaxed text-[#334866]">{texto}</p>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="relative aspect-[1050/759]">
+            <div className="imagen-institucional-campana relative aspect-[1488/1057]">
               <Image
-                src="/landing/estudio-virtual-silueta.webp"
+                src="/landing/estudio-virtual-silueta-04.png"
                 alt="Una estudiante sigue una clase desde su portátil con un cuaderno abierto."
                 fill
-                sizes="(min-width: 1140px) 506px, (min-width: 1024px) 46vw, 95vw"
+                sizes="(min-width: 1644px) 746px, (min-width: 1164px) calc(50vw - 76px), (min-width: 1140px) 506px, (min-width: 1024px) 46vw, 95vw"
                 className="object-contain"
               />
             </div>
           </div>
         ) : (
           <>
-            <h2 className="text-center">{titulo}</h2>
+            <h2 className="text-center">{encabezado}</h2>
             <ul className="mt-7 grid list-none gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {lista.map(({ icono, titulo, texto }) => (
                 <li
@@ -311,9 +306,10 @@ export function BeneficiosV02({ tipo, contenido }: { tipo: keyof typeof benefici
                   className="ventaja-campana flex flex-col items-start gap-4 p-5 lg:p-6"
                 >
                   <i className={`fas fa-${icono} text-2xl text-[#114fa9]`} aria-hidden="true" />
-                  <p className="text-lg leading-snug font-semibold">
-                    <strong className="font-extrabold text-[#114fa9]">{titulo}</strong> {texto}
-                  </p>
+                  <div>
+                    <h3 className="text-lg leading-snug font-extrabold text-[#114fa9]">{titulo}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#334866]">{texto}</p>
+                  </div>
                 </li>
               ))}
             </ul>

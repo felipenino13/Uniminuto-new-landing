@@ -11,7 +11,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Abre [el prototipo base](http://localhost:3000/) o [la variante V02](http://localhost:3000/v02).
+Abre [el prototipo base](http://localhost:3000/) o [la variante V02](http://localhost:3000/maestria-en-gerencia-de-proyectos). La ruta anterior `/v02` redirige a la nueva URL.
 
 ## Editar la maqueta
 

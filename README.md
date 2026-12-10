@@ -5,7 +5,7 @@ Prototipo de la Maestría en Gerencia de Proyectos en Next.js (App Router), Type
 | Ruta | Uso |
 | --- | --- |
 | `/` | Maqueta base de la landing anterior, usada como referencia. |
-| `/v02` | Propuesta de rediseño con el visual de «Estudia Ahora», accesos directos y pestañas de información académica. |
+| `/maestria-en-gerencia-de-proyectos` | Propuesta de rediseño con el visual de «Estudia Ahora», accesos directos y pestañas de información académica. La ruta `/v02` redirige aquí. |
 
 Ambas rutas comparten un formulario de muestra deshabilitado.
 
@@ -19,7 +19,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Abre la [versión base](http://localhost:3000/) o [V02](http://localhost:3000/v02). Para verificar, ejecuta `npm.cmd run build` y luego `npm.cmd run typecheck` desde la carpeta del prototipo.
+Abre la [versión base](http://localhost:3000/) o la [landing de la maestría](http://localhost:3000/maestria-en-gerencia-de-proyectos). Para verificar, ejecuta `npm.cmd run build` y luego `npm.cmd run typecheck` desde la carpeta del prototipo.
 
 ## Mapa del repositorio
 

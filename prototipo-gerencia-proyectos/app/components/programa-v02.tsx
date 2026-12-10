@@ -30,9 +30,10 @@ const pasos = [
 
 const pdf = "https://www.uniminuto.edu/sites/default/files/programas/2025-07/Maestr%C3%ADa%20en%20gerencia%20de%20proyectos%20Uniminuto.pdf";
 const estiloEnlace = "mt-5 inline-flex min-h-11 items-center rounded-lg px-4 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#114fa9]";
+const datosAcademicos = ["42 créditos", "4 semestres", "Modalidad virtual"];
 
 export type ContenidoProgramaV02 = {
-  resumen: string;
+  datosAcademicos: string[];
   componentes: { titulo: string; creditos?: number; temas: string[] }[];
   documentos: string[];
   pasos?: typeof pasos;
@@ -74,7 +75,7 @@ export function ProgramaV02({ contenido }: { contenido?: ContenidoProgramaV02 })
   }
 
   return (
-    <section id="plan-de-estudios" aria-labelledby="titulo-programa-v02" tabIndex={-1} className="scroll-mt-5 bg-[#f2f7ff] px-5 py-12 text-[#09152e] sm:py-16">
+    <section id="plan-de-estudios" aria-labelledby="titulo-programa-v02" tabIndex={-1} className="scroll-mt-5 bg-white px-5 py-12 text-[#09152e] sm:py-16">
       <div className="mx-auto max-w-[1100px]">
         <h2 id="titulo-programa-v02" className="text-center text-[clamp(1.75rem,3vw,2.65rem)] leading-tight font-extrabold tracking-tight">
           Conoce el programa
@@ -97,10 +98,9 @@ export function ProgramaV02({ contenido }: { contenido?: ContenidoProgramaV02 })
             </button>
           ))}
         </div>
-        <div className="superficie-campana mt-5 rounded-2xl border border-[#cbdcf2] bg-white p-4 shadow-[0_12px_35px_#102b5510] sm:p-7">
+        <div className="mt-7">
           <div role="tabpanel" id="panel-tab-plan" aria-labelledby="tab-plan" hidden={activa !== 0} tabIndex={0}>
             <h3 className="text-xl font-extrabold">Plan de estudios</h3>
-            <p className="mt-1 text-sm text-[#334866]">{contenido?.resumen ?? "42 créditos · 4 semestres · Modalidad virtual"}</p>
             <div className="mt-5 grid items-start gap-5 lg:grid-cols-[1.2fr_1fr]">
               <div className="space-y-2">
                 {(contenido?.componentes ?? componentes).map(({ titulo, creditos, temas }, indice) => (
@@ -115,14 +115,26 @@ export function ProgramaV02({ contenido }: { contenido?: ContenidoProgramaV02 })
                   </details>
                 ))}
               </div>
-              <Image
-                src={contenido?.imagen.src ?? "/landing/plan-estudios-gerencia-v02.png"}
-                alt={contenido?.imagen.alt ?? "Un equipo organiza tareas y revisa el cronograma y los riesgos de un proyecto."}
-                width={1536}
-                height={1024}
-                sizes="(max-width: 1023px) 90vw, 470px"
-                className="superficie-campana h-auto w-full rounded-xl"
-              />
+              <div className="relative">
+                <Image
+                  src={contenido?.imagen.src ?? "/landing/plan-estudios-gerencia-v02.png"}
+                  alt={contenido?.imagen.alt ?? "Un equipo organiza tareas y revisa el cronograma y los riesgos de un proyecto."}
+                  width={1536}
+                  height={1024}
+                  sizes="(max-width: 1023px) 90vw, 470px"
+                  className="superficie-campana h-auto w-full rounded-xl"
+                />
+                <ul
+                  aria-label="Datos académicos"
+                  className="absolute inset-x-2 bottom-2 flex list-none flex-wrap gap-1.5 sm:inset-x-3 sm:bottom-3"
+                >
+                  {(contenido?.datosAcademicos ?? datosAcademicos).map((dato) => (
+                    <li key={dato} className="rounded-full border border-white/25 bg-[#09152e] px-2.5 py-1 text-xs font-semibold text-white">
+                      {dato}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
             <a href={contenido?.pdf ?? pdf} target="_blank" rel="noopener noreferrer" className={`${estiloEnlace} border border-[#09152e] bg-transparent text-[#09152e] hover:bg-[#edf5ff]`}>
               Abrir plan de estudios (PDF)

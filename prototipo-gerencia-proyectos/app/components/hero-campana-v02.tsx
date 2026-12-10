@@ -5,10 +5,9 @@ import { Formulario } from "./formulario";
 type HeroCampanaProps = {
   oferta?: OfertaV02;
   imagen: { src: string; encuadre: string };
-  pregunta: string;
 };
 
-export function HeroCampanaV02({ oferta, imagen, pregunta }: HeroCampanaProps) {
+export function HeroCampanaV02({ oferta, imagen }: HeroCampanaProps) {
   return (
     <>
       <section id="banner-v02" className="seccion-banner cabecera-campana relative isolate">
@@ -40,8 +39,11 @@ export function HeroCampanaV02({ oferta, imagen, pregunta }: HeroCampanaProps) {
         </div>
         <FichaProgramaV02 oferta={oferta} integrada />
       </section>
-      <div className="bg-[#ffdd33] px-5 py-3 text-center text-sm font-semibold text-[#09152e]">
-        {pregunta} <a href="#formPrograma" className="font-bold underline underline-offset-4">Solicita asesoría</a>
+      <div className="bg-[#ffdd33] px-5 py-3 text-center text-sm font-bold text-[#09152e]">
+        ¡NO DEJES PASAR ESTA OPORTUNIDAD,{" "}
+        <a href="#formPrograma" className="underline underline-offset-4">
+          INSCRÍBETE HOY Y DA UN PASO HACIA EL FUTURO!
+        </a>
       </div>
     </>
   );

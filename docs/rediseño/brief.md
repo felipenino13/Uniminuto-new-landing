@@ -1,6 +1,6 @@
 # Brief de rediseño · Maestría en Gerencia de Proyectos
 
-**Estado** · V02 es la versión más avanzada y está en proceso de aprobación. Su estructura y contenido son la base de este brief. El objetivo comercial y la ubicación del formulario ya están definidos. [Prototipo V02](../../prototipo-gerencia-proyectos/app/v02/page.tsx)
+**Estado** · V02 es la versión más avanzada y está en proceso de aprobación. Su estructura y contenido son la base de este brief. El objetivo comercial y la ubicación del formulario ya están definidos. [Prototipo V02](../../prototipo-gerencia-proyectos/app/maestria-en-gerencia-de-proyectos/page.tsx)
 
 **Alcance** · Gerencia de Proyectos es el primer caso. V02 será la plantilla para todos los programas y las futuras landings que el equipo reciba para publicar.
 

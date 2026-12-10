@@ -25,7 +25,7 @@
 }
 
 .landing-v02 :is(
-  .beneficios-campana h2, .titulo-imagen, .dinero h2,
+  .beneficios-campana h2, .titulo-perfil-campana, .dinero h2,
   .testimoniales__titulo-seccion,
   .titulo-formacion
 ) {
@@ -43,6 +43,12 @@
 .landing-v02 .beneficios-campana {
   padding: clamp(2.5rem, 5vw, 4rem) var(--margen-campana);
   background: #fff;
+}
+
+@media (min-width: 1164px) {
+  .landing-v02 .imagen-institucional-campana {
+    width: calc(100% + clamp(0px, (100vw - 1164px) / 2, 15rem));
+  }
 }
 
 #beneficios-del-programa {
@@ -66,7 +72,7 @@
   position: relative;
   bottom: auto;
   isolation: isolate;
-  padding-bottom: var(--espacio-campana);
+  padding-block: var(--espacio-campana);
 }
 
 .landing-v02 .fondo-perfil-campana {
@@ -82,61 +88,14 @@
   background: linear-gradient(180deg, #050c2233, transparent 42%, #050c2290);
 }
 
-.landing-v02 .contenedor-imagen {
-  display: grid;
-  place-items: center;
-  height: auto;
-  padding: clamp(2.5rem, 4vw, 3.5rem) 1.25rem 1.5rem;
+.landing-v02 .fondo-perfil-campana[data-fondo-oscuro]::after {
+  background: linear-gradient(90deg, #050c22db, #050c22bd 48%, #050c2259 78%);
 }
 
-.landing-v02 .contenido-superior {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-}
-
-.landing-v02 :is(.titulo-imagen, .texto-imagen) {
-  position: static;
-  padding: 0;
-}
-
-.landing-v02 .texto-imagen {
-  margin-top: .75rem;
-  color: #d9e8ff;
-}
-
-.landing-v02 .contenedor-cards {
-  width: min(calc(100% - 2.5rem), 960px);
-  position: relative;
-  z-index: 2;
-  margin: 0 auto;
-  padding: 0;
-}
-
-.landing-v02 .cardUNI {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  align-items: stretch;
-  border: 1px solid #6da8ff52;
-  border-radius: 1.25rem;
-  background: linear-gradient(145deg, #102b55, #0c1c38);
-  box-shadow: 0 18px 44px #02071580;
-}
-
-.landing-v02 .texto-card {
-  align-self: center;
-  width: auto;
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  color: #e1edff;
-  line-height: 1.65;
-}
-
-.landing-v02 .imagen-card {
-  position: relative;
-  align-self: center;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+@media (width < 768px) {
+  .landing-v02 .fondo-perfil-campana[data-fondo-oscuro]::after {
+    background: linear-gradient(180deg, #050c22db, #050c22b3);
+  }
 }
 
 .landing-v02 .dinero {
@@ -266,7 +225,7 @@
 }
 
 @media (max-width: 640px) {
-  .landing-v02 :is(.cardUNI, .contenedor-dinero, .seccion-formacion) {
+  .landing-v02 :is(.contenedor-dinero, .seccion-formacion) {
     grid-template-columns: minmax(0, 1fr);
   }
 

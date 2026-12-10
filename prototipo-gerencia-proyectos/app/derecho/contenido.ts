@@ -4,7 +4,6 @@ import type { ContenidoProgramaV02 } from "../components/programa-v02";
 export const ofertaDerecho: OfertaV02 = {
   nombre: "Derecho",
   nivel: "Pregrado universitario",
-  mensaje: "Aprende a analizar casos, argumentar con fundamento y resolver conflictos.",
   duracion: 10,
   creditos: 149,
   snies: "118023",
@@ -38,7 +37,12 @@ export const testimoniosDerecho = [
 ];
 
 export const planDerecho: ContenidoProgramaV02 = {
-  resumen: "149 créditos · 10 semestres · Modalidad virtual · Título: abogado o abogada",
+  datosAcademicos: [
+    `${ofertaDerecho.creditos} créditos`,
+    `${ofertaDerecho.duracion} semestres`,
+    "Modalidad virtual",
+    "Título: abogado o abogada",
+  ],
   componentes: [
     { titulo: "Profesional", temas: ["Fundamentación y Argumentación Jurídica", "Contratos", "Procesal Penal", "Habilidades de Negociación y Resolución de Conflictos", "Consultorio Jurídico I–IV"] },
     { titulo: "Básico profesional", temas: ["Habilidades Digitales", "Lectura y escritura en el contexto digital", "Inglés I–III"] },
@@ -65,10 +69,10 @@ export const planDerecho: ContenidoProgramaV02 = {
 };
 
 export const aprendizajesDerecho = [
-  { icono: "heartbeat", titulo: "Argumenta con fundamento", texto: "al relacionar los hechos de un caso con las normas aplicables." },
-  { icono: "chart-line", titulo: "Analiza casos jurídicos", texto: "y formula alternativas con herramientas de distintas ramas del Derecho." },
-  { icono: "network-wired", titulo: "Busca acuerdos", texto: "con técnicas de negociación y resolución de conflictos." },
-  { icono: "store", titulo: "Aplica lo aprendido", texto: "en actividades como el consultorio jurídico, con criterio ético e investigativo." },
+  { icono: "heartbeat", titulo: "Argumenta con fundamento", texto: "Relaciona los hechos de un caso con las normas aplicables." },
+  { icono: "chart-line", titulo: "Analiza casos jurídicos", texto: "Formula alternativas con herramientas de distintas ramas del Derecho." },
+  { icono: "network-wired", titulo: "Busca acuerdos", texto: "Usa técnicas de negociación y resolución de conflictos." },
+  { icono: "store", titulo: "Aplica lo aprendido", texto: "Participa en actividades como el consultorio jurídico con criterio ético e investigativo." },
 ];
 
 export const beneficiosDerecho = [

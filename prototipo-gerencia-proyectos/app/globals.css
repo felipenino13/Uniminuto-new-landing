@@ -96,6 +96,9 @@
   .fa-chart-line::before {
     content: "\f201";
   }
+  .fa-bullseye::before {
+    content: "\f140";
+  }
   .fa-network-wired::before {
     content: "\f6ff";
   }

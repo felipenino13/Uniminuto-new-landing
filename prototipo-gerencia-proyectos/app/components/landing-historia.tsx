@@ -25,16 +25,26 @@ type HistoriaProps = {
     decisiones: { titulo: string; texto: string }[];
     resultado: string;
   };
-  dedicacion: string;
+  dedicacion: string | string[];
   financiacion: string;
   transformacion: {
     titulo: string;
-    texto: string;
+    texto: string | string[];
     cierre: string;
     imagen: string;
     alt: string;
   };
 };
+
+function TextoHistoria({ contenido, className }: { contenido: string | string[]; className: string }) {
+  if (typeof contenido === "string") return <p className={className}>{contenido}</p>;
+
+  return (
+    <ul className={`${className} list-disc space-y-2 pl-5`}>
+      {contenido.map((punto) => <li key={punto}>{punto}</li>)}
+    </ul>
+  );
+}
 
 export function LandingHistoria({ oferta, plan, banner, recorrido, dedicacion, financiacion, transformacion }: HistoriaProps) {
   return (
@@ -119,9 +129,7 @@ export function LandingHistoria({ oferta, plan, banner, recorrido, dedicacion, f
           <div className={`${contenedor} grid gap-8 lg:grid-cols-[1fr_0.75fr] lg:items-center lg:gap-12`}>
             <div>
               <h2 className={tituloSeccion}>Lo que invertirás para dar el paso</h2>
-              <p className="mt-4 max-w-[52ch] leading-relaxed text-blue-100">
-                {dedicacion}
-              </p>
+              <TextoHistoria contenido={dedicacion} className="mt-4 max-w-[52ch] leading-relaxed text-blue-100" />
               <p className="mt-4 max-w-[52ch] leading-relaxed text-blue-100">
                 En la asesoría podrás consultar el valor de la matrícula, el subsidio aplicable
                 a tu periodo de ingreso y las alternativas para pagar tus estudios.
@@ -147,9 +155,7 @@ export function LandingHistoria({ oferta, plan, banner, recorrido, dedicacion, f
           <div className={`${contenedor} grid items-center gap-7 lg:grid-cols-2 lg:gap-12`}>
             <div>
               <h2 className={tituloSeccion}>{transformacion.titulo}</h2>
-              <p className="mt-4 max-w-[57ch] leading-relaxed text-[#334866]">
-                {transformacion.texto}
-              </p>
+              <TextoHistoria contenido={transformacion.texto} className="mt-4 max-w-[57ch] leading-relaxed text-[#334866]" />
               <p className="mt-3 max-w-[57ch] leading-relaxed font-semibold text-[#09152e]">
                 {transformacion.cierre}
               </p>
